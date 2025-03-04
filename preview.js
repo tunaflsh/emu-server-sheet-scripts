@@ -95,7 +95,6 @@ function previewUpdate(e) {
 
   while (startTime < endTime) {
     let hour = validTimezones.map(x => formatTimeString(startTime.setZone(x), ampmFormat));
-    let day = validTimezones.map(x => parseInt(startTime.setZone(x).toFormat('c')));
     if (showHours) {
       hour.push(`${hourCount++}`);
     }
@@ -103,6 +102,7 @@ function previewUpdate(e) {
       timestamps[timestampIdx].push(timezoneNames);
     }
     timestamps[timestampIdx].push(hour)
+    let day = validTimezones.map(x => startTime.setZone(x).weekday);
     timestampsDay[timestampIdx].push(day);
     timestampUnix.push(Math.round(startTime.toMillis() / 1000))
     startTime = startTime.plus({hour: 1})
