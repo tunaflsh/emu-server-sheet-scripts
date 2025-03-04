@@ -6,9 +6,6 @@ function setTimestamps(activeSheet, formats, startRow, startColumn, timestamps, 
   let endPoints = [];
   let hourRanges = [];
 
-  console.log(startColumn);
-  console.log(timestamps[0].length);
-
   let activeHourFormat = SpreadsheetApp.newConditionalFormatRule()
     .whenFormulaSatisfied(`=LEN(` +
                           `$${columnToLetter(startColumn+timestamps[0][0].length)}` +

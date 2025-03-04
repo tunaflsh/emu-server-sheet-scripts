@@ -76,9 +76,6 @@ function updateSheet(editSheet, channelID) {
 
   let startTime = luxon.DateTime.fromSeconds(start, {zone: timezone1}).set({minute: 0});
   let endTime = luxon.DateTime.fromSeconds(end, {zone: timezone1})
-  if (endTime.minute > 0) {
-    endTime = endTime.set({hour: endTime.hour += 1, minute: 0})
-  }
   let timestampUnix = []
   let timestamps = [[timezoneNames], [timezoneNames]];
   let timestampsDay = [[], []];
