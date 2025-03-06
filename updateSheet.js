@@ -97,7 +97,7 @@ function updateSheet(editSheet, channelID) {
     timestampsDay[timestampIdx].push(day);
     timestampUnix.push(Math.round(startTime.toMillis() / 1000))
     startTime = startTime.plus({hour: 1})
-    if (startTime.hour == 0) {
+    if (startTime.hour == 0 && startTime < endTime) {
       days.push(startTime.toFormat('EEEE, MMMM dd'));
       timestamps.push([]);
       timestampsDay.push([]);

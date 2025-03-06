@@ -81,7 +81,7 @@ function updateFillerLogs(editSheet) {
       timestamps[timestampIdx].push(hour)
     }
     startTime = startTime.plus({hour: 1})
-    if (startTime.hour == 0) {
+    if (startTime.hour == 0 && startTime < endTime) {
       days.push(startTime.toFormat('EEEE, MMMM dd'))
       timestamps.push([])
       timestampIdx++;
