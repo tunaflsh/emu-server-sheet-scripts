@@ -61,6 +61,15 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
   for (let i = snipeColumn; i < snipeColumn + 5; i++) {
     playerColumns.push(columnToLetter(i));
   }
+  for (let i = origFillerColumn; i < origFillerColumn + 4; i++) {
+    playerColumns.push(columnToLetter(i));
+  }
+  for (let i = managerColumn; i < managerColumn + 1; i++) {
+    playerColumns.push(columnToLetter(i));
+  }
+  for (let i = notesColumn; i < notesColumn + 1; i++) {
+    playerColumns.push(columnToLetter(i));
+  }
 
   let playerRule = SpreadsheetApp
     .newDataValidation()
@@ -68,7 +77,6 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     .build();
 
   //Setting conditional formatting rules for scheduling
-  // =ISBLANK(C4)
   let noPlayerFormat = SpreadsheetApp.newConditionalFormatRule()
     .whenFormulaSatisfied(`=LEN(${playerColumns.map(x => `$${x}${start+1}`).join("&")})=0`)
     .setBackground('#434343')
