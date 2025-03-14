@@ -83,7 +83,7 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     }
 
     // Setting alternating colors and condition formatting
-    let alternatingRange = activeSheet.getRange(start+1, startColumn, end-start-1, headers[0].length)
+    let alternatingRange = activeSheet.getRange(start+1, startColumn, end-start-1, header.length)
     alternatingRange.getBandings().forEach(banding => banding.remove());
     alternatingRange.applyRowBanding(SpreadsheetApp.BandingTheme.INDIGO, false, false);
     alternatingRange.setFontColor(color1Format.fontColor);
@@ -135,5 +135,5 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
 
   activeSheet.setConditionalFormatRules(rules.concat([emptyFormat]))
 
-  return headers[0].length;
+  return header.length;
 }
