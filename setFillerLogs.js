@@ -134,7 +134,7 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     let notesRange = activeSheet.getRange(start+1, notesColumn, end-start-1, 1);
     notesRange.setFontColor('#ffffff');
 
-    totalRanges.push(notesRange, ...playerRanges);
+    totalRanges.push(notesRange, ...playerRanges, ...reasonRanges);
 
     start = end;
   })
