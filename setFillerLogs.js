@@ -52,9 +52,11 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
 
   contentColumns.push(columnToLetter(notesColumn));
   contentColumns.push(columnToLetter(managerColumn));
+  for (let i = 0; i < 8; i++) {
+    contentColumns.push(columnToLetter(i + missingFillerColumn));
+    contentColumns.push(columnToLetter(i + replacmentColumn));
+  }
   for (let i = 0; i < 4; i++) {
-    contentColumns.push(columnToLetter(2*i+1 + missingFillerColumn));
-    contentColumns.push(columnToLetter(2*i+1 + replacmentColumn));
     contentColumns.push(columnToLetter(i + snipeColumn));
   }
 
