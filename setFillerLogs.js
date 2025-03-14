@@ -6,6 +6,12 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
   let color1Alternating = SpreadsheetApp.newColor().setRgbColor(color1Format.background).build();
   let color2Alternating = SpreadsheetApp.newColor().setRgbColor(color2Format.background).build();
 
+  let notesColumn = startColumn + 1;
+  let managerColumn = startColumn + 3;
+  let missingFillerColumn = startColumn + 5;
+  let replacmentColumn = startColumn + 14;
+  let snipeColumn = startColumn + 23;
+
   var header = ["",
                 "Notes",
                 "",
@@ -26,12 +32,6 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     activeSheet.setColumnWidth(2*i+1 + missingFillerColumn, 45);
     activeSheet.setColumnWidth(2*i+1 + replacmentColumn, 45);
   }
-
-  let notesColumn = startColumn + 1;
-  let managerColumn = startColumn + 3;
-  let missingFillerColumn = startColumn + 5;
-  let replacmentColumn = startColumn + 14;
-  let snipeColumn = startColumn + 23;
 
   let headerRange = activeSheet.getRange(startRow, startColumn, 1, header.length);
   headerRange.setValues([header]);
