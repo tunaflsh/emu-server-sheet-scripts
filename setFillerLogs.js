@@ -29,8 +29,8 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     activeSheet.setColumnWidth(startColumn + i, 25);
   });
   for (let i = 0; i < 4; i++) {
-    activeSheet.setColumnWidth(2*i+1 + missingFillerColumn, 45);
-    activeSheet.setColumnWidth(2*i+1 + replacmentColumn, 45);
+    activeSheet.setColumnWidth(2*i + missingFillerColumn, 45);
+    activeSheet.setColumnWidth(2*i + replacmentColumn, 45);
   }
 
   let headerRange = activeSheet.getRange(startRow, startColumn, 1, header.length);
