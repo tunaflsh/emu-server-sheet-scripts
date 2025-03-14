@@ -19,13 +19,13 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
   activeSheet.setColumnWidths(startColumn, header.length, 100);
   activeSheet.setColumnWidth(startColumn + 1, 200);
   let borders = [0, 2, 4, 13, 22];
-  borders.forEach((x, i) => {
+  borders.forEach(i => {
     activeSheet.setColumnWidth(startColumn + i, 25);
   });
-  // reasons
-  [5, 7, 9, 11, 14, 16, 18, 20].forEach((x, i) => {
-    activeSheet.setColumnWidth(startColumn + i, 45);
-  });
+  for (let i = 0; i < 4; i++) {
+    activeSheet.setColumnWidth(2*i+1 + missingFillerColumn, 45);
+    activeSheet.setColumnWidth(2*i+1 + replacmentColumn, 45);
+  }
 
   let notesColumn = startColumn + 1;
   let managerColumn = startColumn + 3;
@@ -53,8 +53,8 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
   contentColumns.push(columnToLetter(notesColumn));
   contentColumns.push(columnToLetter(managerColumn));
   for (let i = 0; i < 4; i++) {
-    contentColumns.push(columnToLetter(2*i + 1 + missingFillerColumn));
-    contentColumns.push(columnToLetter(2*i + 1 + replacmentColumn));
+    contentColumns.push(columnToLetter(2*i+1 + missingFillerColumn));
+    contentColumns.push(columnToLetter(2*i+1 + replacmentColumn));
     contentColumns.push(columnToLetter(i + snipeColumn));
   }
 
