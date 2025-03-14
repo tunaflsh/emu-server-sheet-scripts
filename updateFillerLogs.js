@@ -41,7 +41,6 @@ function updateFillerLogs(editSheet) {
   };
   let timezone1 = Vlookup_Timezones(values[6], 1, 2) || "America/Los_Angeles"
   let showHours = values[11][0];
-  let borders = values[13][0];
   let eventName = values[14];
 
   // We don't care about channel ID
@@ -96,7 +95,7 @@ function updateFillerLogs(editSheet) {
 
   let endPoints = setTimestamps(editSheet, formats, startRow, startColumn, timestamps);
 
-  leftDist = setFillerLogs(editSheet, formats, startRow, startColumn + 1, endPoints, days, borders);
+  leftDist = setFillerLogs(editSheet, formats, startRow, startColumn + 1, endPoints, days);
   // setBackground(editSheet, formats, startRow, startColumn);
   // formatSheet();
   editSheet.setFrozenRows(2);

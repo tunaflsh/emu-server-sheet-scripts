@@ -1,4 +1,4 @@
-function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, days, borders) {
+function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, days) {
   let headerFormat = formats.header;
   let color1Format = formats.alternatingColor1;
   let color2Format = formats.alternatingColor2;
@@ -6,69 +6,56 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
   let color1Alternating = SpreadsheetApp.newColor().setRgbColor(color1Format.background).build();
   let color2Alternating = SpreadsheetApp.newColor().setRgbColor(color2Format.background).build();
 
-  var headers;
-  var snipeColumn;
-  var origFillerColumn;
+  var header = ["",
+                "Notes",
+                "",
+                "Manager",
+                "",
+                "", "Missing Filler", "", "", "", "", "", "",
+                "",
+                "", "Replacement", "", "", "", "", "", "",
+                "",
+                "Snipe/Overfill", "", "", ""];
+  activeSheet.setColumnWidths(startColumn, header.length, 100);
+  activeSheet.setColumnWidth(startColumn + 1, 200);
+  let borders = [0, 2, 4, 13, 22];
+  borders.forEach((x, i) => {
+    activeSheet.setColumnWidth(startColumn + i, 25);
+  });
+  // reasons
+  [5, 7, 9, 11, 14, 16, 18, 20].forEach((x, i) => {
+    activeSheet.setColumnWidth(startColumn + i, 45);
+  });
 
-  if (borders) {
-    headers = [["", "Emergency", "Stand by", "Snipe", "Canceled", "Didn't show up", "", "Tech issues", "Sekai ban", "Oversleep", "Double book", "", " ", "", " "],
-               ["", "Filler that doesn't fit in Schedule sheet", "", "", "", "", "", "Original Filler", "", "", "", "", "Additional Notes", "", "Manager"]];
-    headers[0].forEach((x, i) => {
-      if (x === "") {
-        activeSheet.setColumnWidth(startColumn + i, 25)
-      } else {
-        activeSheet.setColumnWidth(startColumn + i, 100)
-      }
-    })
-    snipeColumn = startColumn + 1;
-    origFillerColumn = startColumn + 7;
-    notesColumn = startColumn + 12;
-    managerColumn = startColumn + 14;
-  } else {
-    headers = [["Emergency", "Stand by", "Snipe", "Canceled", "Didn't show up", "Tech issues", "Sekai ban", "Oversleep", "Double book", " ", " "],
-               ["", "Filler that doesn't fit in Schedule sheet", "", "", "", "Original Filler", "", "", "", "Additional Notes", "Manager"]];
-    snipeColumn = startColumn;
-    origFillerColumn = startColumn + 5;
-    notesColumn = startColumn + 9;
-    managerColumn = startColumn + 10;
-  }
+  let notesColumn = startColumn + 1;
+  let managerColumn = startColumn + 3;
+  let missingFillerColumn = startColumn + 5;
+  let replacmentColumn = startColumn + 14;
+  let snipeColumn = startColumn + 23;
 
-  let headerRange = activeSheet.getRange(startRow, startColumn, 2, headers[0].length);
-  headerRange.setValues(headers);
+  let headerRange = activeSheet.getRange(startRow, startColumn, 1, header.length);
+  headerRange.setValues([header]);
   headerRange.setFontColor(headerFormat.fontColor);
   headerRange.setBackground(headerFormat.background);
   headerRange.setFontWeight('bold');
   headerRange.setFontSize(12);
   headerRange.setHorizontalAlignment('center');
 
-  activeSheet.getRange(startRow+1, snipeColumn, 1, 5).merge()
-  reasonSnipeRange = activeSheet.getRange(startRow, snipeColumn, 1, 5);
-  reasonSnipeRange.setFontSize(10);
-  reasonSnipeRange.setFontColor('#000000');
-  reasonSnipeRange.setBackgrounds([['#ee6666', '#ffdd45', '#0077dd', '#34dd9a', '#99cdff']]);
-
-  activeSheet.getRange(startRow+1, origFillerColumn, 1, 4).merge()
-  reasonOrigFillerRange = activeSheet.getRange(startRow, origFillerColumn, 1, 4);
-  reasonOrigFillerRange.setFontSize(10);
-  reasonOrigFillerRange.setFontColor('#000000');
-  reasonOrigFillerRange.setBackgrounds([['#7f7f7f', '#bb88ed', '#9aeede', '#ff66bc']]);
+  activeSheet.getRange(startRow+1, missingFillerColumn, 1, 8).merge();
+  activeSheet.getRange(startRow+1, replacmentColumn, 1, 8).merge();
+  activeSheet.getRange(startRow+1, snipeColumn, 1, 4).merge();
 
   let start = endPoints[0];
 
   let totalRanges = [];
-  let playerColumns = [];
+  let contentColumns = [];
 
-  for (let i = snipeColumn; i < snipeColumn + 5; i++) {
-    playerColumns.push(columnToLetter(i));
-  }
-  for (let i = origFillerColumn; i < origFillerColumn + 4; i++) {
-    playerColumns.push(columnToLetter(i));
-  }
-  for (let i = managerColumn; i < managerColumn + 1; i++) {
-    playerColumns.push(columnToLetter(i));
-  }
-  for (let i = notesColumn; i < notesColumn + 1; i++) {
-    playerColumns.push(columnToLetter(i));
+  contentColumns.push(columnToLetter(notesColumn);
+  contentColumns.push(columnToLetter(managerColumn);
+  for (let i = 0; i < 4; i++) {
+    contentColumns.push(columnToLetter(2*i + 1 + missingFillerColumn));
+    contentColumns.push(columnToLetter(2*i + 1 + replacmentColumn));
+    contentColumns.push(columnToLetter(i + snipeColumn));
   }
 
   let playerRule = SpreadsheetApp
@@ -77,19 +64,19 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     .build();
 
   //Setting conditional formatting rules for scheduling
-  let noPlayerFormat = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied(`=LEN(${playerColumns.map(x => `$${x}${start+1}`).join("&")})=0`)
+  let emptyFormat = SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied(`=LEN(${contentColumns.map(x => `$${x}${start+1}`).join("&")})=0`)
     .setBackground('#434343')
 
   endPoints.slice(1).forEach((end, i) => {
     // Setting Header Format
-    let header = activeSheet.getRange(start, startColumn, 1, headers[0].length);
-    header.mergeAcross();
-    header.setValue(`     ${days[i]} - Day ${i+1}`);
-    header.setHorizontalAlignment("left");
-    header.setFontColor(headerFormat.fontColor);
-    header.setBackground(headerFormat.background);
-    header.setFontSize(28)
+    let _header = activeSheet.getRange(start, startColumn, 1, header.length);
+    _header.mergeAcross();
+    _header.setValue(`     ${days[i]} - Day ${i+1}`);
+    _header.setHorizontalAlignment("left");
+    _header.setFontColor(headerFormat.fontColor);
+    _header.setBackground(headerFormat.background);
+    _header.setFontSize(28)
 
     if (end - start - 1 <= 0 ) {
       return
@@ -107,45 +94,46 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     });
 
     // Setting drop down boxes
-    let snipeRange = activeSheet.getRange(start+1, snipeColumn, end-start-1, 5);
-    snipeRange.clearDataValidations();
-    snipeRange.setDataValidation(playerRule);
-    snipeRange.setFontColor('#000000');
+    let playerRanges = [activeSheet.getRange(start+1, managerColumn, end-start-1, 1)];
+    for (let i = 0; i < 4; i++) {
+      playerRanges.push(
+        activeSheet.getRange(start+1, 2*i+1 + missingFillerColumn, end-start-1, 1)
+      );
+      playerRanges.push(
+        activeSheet.getRange(start+1, 2*i+1 + replacmentColumn, end-start-1, 1)
+      );
+      playerRanges.push(
+        activeSheet.getRange(start+1, i + snipeColumn, end-start-1, 1)
+      );
+    }
+    playerRanges.forEach(range => {
+      range.clearDataValidations();
+      range.setDataValidation(playerRule);
+      range.setFontColor('#ffffff');
+    });
 
-    let origFillerRange = activeSheet.getRange(start+1, origFillerColumn, end-start-1, 4);
-    origFillerRange.clearDataValidations();
-    origFillerRange.setDataValidation(playerRule);
-    origFillerRange.setFontColor('#000000');
-
-    headers[0].forEach((x, i) => {
-      if (x === "") {
-        let border = activeSheet.getRange(start+1, startColumn + i, end-start-1, 1)
-        border.setBackground(headerFormat.background);
-        border.merge();
-      }
+    borders.forEach(i => {
+      let border = activeSheet.getRange(start+1, startColumn + i, end-start-1, 1);
+      border.setBackground(headerFormat.background);
+      border.merge();
     })
-
-    let managerRange = activeSheet.getRange(start+1, managerColumn, end-start-1, 1);
-    managerRange.clearDataValidations();
-    managerRange.setDataValidation(playerRule);
-    managerRange.setFontColor('#000000');
 
     //Additional Notes
     let notesRange = activeSheet.getRange(start+1, notesColumn, end-start-1, 1);
-    notesRange.setFontColor('#000000');
+    notesRange.setFontColor('#ffffff');
 
-    totalRanges.push(snipeRange, origFillerRange, managerRange, notesRange)
+    totalRanges.push(notesRange, ...playerRanges);
 
     start = end;
   })
 
   let rules = activeSheet.getConditionalFormatRules()
 
-  noPlayerFormat
+  emptyFormat
     .setRanges(totalRanges)
     .build();
 
-  activeSheet.setConditionalFormatRules(rules.concat([noPlayerFormat]))
+  activeSheet.setConditionalFormatRules(rules.concat([emptyFormat]))
 
   return headers[0].length;
 }
