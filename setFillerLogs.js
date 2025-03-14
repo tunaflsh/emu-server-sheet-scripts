@@ -29,8 +29,8 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     activeSheet.setColumnWidth(startColumn + i, 25);
   });
   for (let i = 0; i < 4; i++) {
-    activeSheet.setColumnWidth(2*i + missingFillerColumn, 45);
-    activeSheet.setColumnWidth(2*i + replacmentColumn, 45);
+    activeSheet.setColumnWidth(2*i+1 + missingFillerColumn, 45);
+    activeSheet.setColumnWidth(2*i+1 + replacmentColumn, 45);
   }
 
   let headerRange = activeSheet.getRange(startRow, startColumn, 1, header.length);
@@ -60,15 +60,48 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     contentColumns.push(columnToLetter(i + snipeColumn));
   }
 
+  //Setting dropdown
   let playerRule = SpreadsheetApp
     .newDataValidation()
     .requireValueInRange(SpreadsheetApp.getActiveSpreadsheet().getRangeByName("Names"))
     .build();
+  let reasonRule = SpreadsheetApp
+    .newDataValidation()
+    .requireValueInRange(SpreadsheetApp.getActiveSpreadsheet().getRangeByName("Reasons"))
+    .build();
+  let comesFromRule = SpreadsheetApp
+    .newDataValidation()
+    .requireValueInRange(SpreadsheetApp.getActiveSpreadsheet().getRangeByName("ComesFrom"))
+    .build();
 
   //Setting conditional formatting rules for scheduling
+  let reasonRange = SpreadsheetApp.getActive().getSheetByName("Glossary").getRange("A1:A1000");
+  let reasons = reasonRange.getValues().map(x => x[0]);
+  let fontColors = reasonRange.getFontColors().map(x => x[0]);
+  let bgColors = reasonRange.getBackgrounds().map(x => x[0]);
+  let fontWeights = reasonRange.getFontWeights().map(x => x[0]);
+
   let emptyFormat = SpreadsheetApp.newConditionalFormatRule()
     .whenFormulaSatisfied(`=LEN(${contentColumns.map(x => `$${x}${start+1}`).join("&")})=0`)
-    .setBackground('#434343')
+    .setBackground('#434343');
+
+  let reasonFormats = reasons.map((reason, i) => {
+    if (reason != "") {
+      let formatRule = SpreadsheetApp.newConditionalFormatRule()
+        .whenTextEqualTo(reason);
+
+      formatRule.setFontColor(fontColors[i]);
+      formatRule.setBackground(bgColors[i]);
+      formatRule.setBold(fontWeights[i] == "bold");
+      formatRule
+        .setRanges([activeSheet.getRange('A3:ZZ300')])
+        .build();
+
+      return formatRule;
+    }
+  })
+
+  reasonFormats = reasonFormats.filter(x => x);
 
   endPoints.slice(1).forEach((end, i) => {
     // Setting Header Format
@@ -99,8 +132,8 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     let playerRanges = [activeSheet.getRange(start+1, managerColumn, end-start-1, 1)];
     for (let i = 0; i < 4; i++) {
       playerRanges.push(
-        activeSheet.getRange(start+1, 2*i+1 + missingFillerColumn, end-start-1, 1),
-        activeSheet.getRange(start+1, 2*i+1 + replacmentColumn, end-start-1, 1),
+        activeSheet.getRange(start+1, 2*i + missingFillerColumn, end-start-1, 1),
+        activeSheet.getRange(start+1, 2*i + replacmentColumn, end-start-1, 1),
         activeSheet.getRange(start+1, i + snipeColumn, end-start-1, 1)
       );
     }
@@ -113,16 +146,17 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     // reason dropdown boxes
     let reasonRanges = [];
     for (let i = 0; i < 4; i++) {
-      reasonRanges.push(
-        activeSheet.getRange(start+1, 2*i + missingFillerColumn, end-start-1, 1),
-        activeSheet.getRange(start+1, 2*i + replacmentColumn, end-start-1, 1)
-      );
+      console.log(missingFillerColumn);
+      [[missingFillerColumn, reasonRule],
+       [replacmentColumn, comesFromRule]].forEach(x => {
+          let column = x[0];
+          let rule = x[1];
+          let range = activeSheet.getRange(start+1, 2*i+1 + column, end-start-1, 1);
+          range.clearDataValidations();
+          range.setDataValidation(rule);
+          reasonRanges.push(range);
+      });
     }
-    reasonRanges.forEach(range => {
-      range.clearDataValidations();
-      // range.setDataValidation(reasonRule);
-      range.setFontColor('#ffffff');
-    });
 
     borders.forEach(i => {
       let border = activeSheet.getRange(start+1, startColumn + i, end-start-1, 1);
@@ -145,7 +179,7 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
     .setRanges(totalRanges)
     .build();
 
-  activeSheet.setConditionalFormatRules(rules.concat([emptyFormat]))
+  activeSheet.setConditionalFormatRules(rules.concat([emptyFormat, ...reasonFormats]))
 
   return header.length;
 }
