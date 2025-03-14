@@ -67,7 +67,7 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
 
   //Setting conditional formatting rules for scheduling
   let emptyFormat = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied(`=LEN(${contentColumns.map(x => `$${x}${start}`).join("&")})=0`)
+    .whenFormulaSatisfied(`=LEN(${contentColumns.map(x => `$${x}${start+1}`).join("&")})=0`)
     .setBackground('#434343')
 
   endPoints.slice(1).forEach((end, i) => {
@@ -95,22 +95,32 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
       banding.setSecondRowColorObject(color2Alternating);
     });
 
-    // Setting drop down boxes
+    // player dropdown boxes
     let playerRanges = [activeSheet.getRange(start+1, managerColumn, end-start-1, 1)];
     for (let i = 0; i < 4; i++) {
       playerRanges.push(
-        activeSheet.getRange(start+1, 2*i+1 + missingFillerColumn, end-start-1, 1)
-      );
-      playerRanges.push(
-        activeSheet.getRange(start+1, 2*i+1 + replacmentColumn, end-start-1, 1)
-      );
-      playerRanges.push(
+        activeSheet.getRange(start+1, 2*i+1 + missingFillerColumn, end-start-1, 1),
+        activeSheet.getRange(start+1, 2*i+1 + replacmentColumn, end-start-1, 1),
         activeSheet.getRange(start+1, i + snipeColumn, end-start-1, 1)
       );
     }
     playerRanges.forEach(range => {
       range.clearDataValidations();
       range.setDataValidation(playerRule);
+      range.setFontColor('#ffffff');
+    });
+
+    // reason dropdown boxes
+    let reasonRanges = [];
+    for (let i = 0; i < 4; i++) {
+      reasonRanges.push(
+        activeSheet.getRange(start+1, 2*i + missingFillerColumn, end-start-1, 1),
+        activeSheet.getRange(start+1, 2*i + replacmentColumn, end-start-1, 1)
+      );
+    }
+    reasonRanges.forEach(range => {
+      range.clearDataValidations();
+      // range.setDataValidation(reasonRule);
       range.setFontColor('#ffffff');
     });
 
