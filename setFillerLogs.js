@@ -21,16 +21,17 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
                 "",
                 "", "Replacement", "", "", "", "", "", "",
                 "",
-                "Snipe/Overfill", "", "", ""];
+                "", "Snipe/Overfill", "", "", "", "", "", ""];
   activeSheet.setColumnWidths(startColumn, header.length, 100);
   activeSheet.setColumnWidth(startColumn + 1, 200);
   let borders = [0, 2, 4, 13, 22];
   borders.forEach(i => {
     activeSheet.setColumnWidth(startColumn + i, 25);
   });
-  for (let i = 0; i < 4; i++) {
-    activeSheet.setColumnWidth(2*i+1 + missingFillerColumn, 45);
-    activeSheet.setColumnWidth(2*i+1 + replacmentColumn, 45);
+  for (let i = 1; i < 8; i += 2) {
+    activeSheet.setColumnWidth(i+missingFillerColumn, 45);
+    activeSheet.setColumnWidth(i+replacmentColumn, 45);
+    activeSheet.setColumnWidth(i+snipeColumn, 45);
   }
 
   let headerRange = activeSheet.getRange(startRow, startColumn, 1, header.length);
@@ -43,7 +44,7 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
 
   activeSheet.getRange(startRow, missingFillerColumn, 1, 8).merge();
   activeSheet.getRange(startRow, replacmentColumn, 1, 8).merge();
-  activeSheet.getRange(startRow, snipeColumn, 1, 4).merge();
+  activeSheet.getRange(startRow, snipeColumn, 1, 8).merge();
 
   let start = endPoints[0];
 
@@ -55,8 +56,6 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
   for (let i = 0; i < 8; i++) {
     contentColumns.push(columnToLetter(i + missingFillerColumn));
     contentColumns.push(columnToLetter(i + replacmentColumn));
-  }
-  for (let i = 0; i < 4; i++) {
     contentColumns.push(columnToLetter(i + snipeColumn));
   }
 
@@ -130,11 +129,11 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
 
     // player dropdown boxes
     let playerRanges = [activeSheet.getRange(start+1, managerColumn, end-start-1, 1)];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 8; i += 2) {
       playerRanges.push(
-        activeSheet.getRange(start+1, 2*i + missingFillerColumn, end-start-1, 1),
-        activeSheet.getRange(start+1, 2*i + replacmentColumn, end-start-1, 1),
-        activeSheet.getRange(start+1, i + snipeColumn, end-start-1, 1)
+        activeSheet.getRange(start+1, i+missingFillerColumn, end-start-1, 1),
+        activeSheet.getRange(start+1, i+replacmentColumn, end-start-1, 1),
+        activeSheet.getRange(start+1, i+snipeColumn, end-start-1, 1)
       );
     }
     playerRanges.forEach(range => {
@@ -145,13 +144,14 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
 
     // reason dropdown boxes
     let reasonRanges = [];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 1; i < 8; i += 2) {
       console.log(missingFillerColumn);
       [[missingFillerColumn, reasonRule],
-       [replacmentColumn, comesFromRule]].forEach(x => {
+       [replacmentColumn, comesFromRule],
+       [snipeColumn, comesFromRule]].forEach(x => {
           let column = x[0];
           let rule = x[1];
-          let range = activeSheet.getRange(start+1, 2*i+1 + column, end-start-1, 1);
+          let range = activeSheet.getRange(start+1, i+column, end-start-1, 1);
           range.clearDataValidations();
           range.setDataValidation(rule);
           reasonRanges.push(range);
