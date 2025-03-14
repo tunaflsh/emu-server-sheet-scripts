@@ -66,7 +66,7 @@ function updateFillerLogs(editSheet) {
   let days = [startTime.toFormat('EEEE, MMMM dd')];
   let timestamps = [];
   if (showHours) {
-    timestamps = [[['Reason'], ['']], [['Hour']]];
+    timestamps = [[['']], [['Hour']]];
   }
   let hourCount = 1;
   let timestampIdx = 1;
@@ -98,5 +98,5 @@ function updateFillerLogs(editSheet) {
   leftDist = setFillerLogs(editSheet, formats, startRow, startColumn + 1, endPoints, days);
   // setBackground(editSheet, formats, startRow, startColumn);
   // formatSheet();
-  editSheet.setFrozenRows(2);
+  editSheet.setFrozenRows(1);
 }

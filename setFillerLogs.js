@@ -41,9 +41,9 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
   headerRange.setFontSize(12);
   headerRange.setHorizontalAlignment('center');
 
-  activeSheet.getRange(startRow+1, missingFillerColumn, 1, 8).merge();
-  activeSheet.getRange(startRow+1, replacmentColumn, 1, 8).merge();
-  activeSheet.getRange(startRow+1, snipeColumn, 1, 4).merge();
+  activeSheet.getRange(startRow, missingFillerColumn, 1, 8).merge();
+  activeSheet.getRange(startRow, replacmentColumn, 1, 8).merge();
+  activeSheet.getRange(startRow, snipeColumn, 1, 4).merge();
 
   let start = endPoints[0];
 
@@ -65,7 +65,7 @@ function setFillerLogs(activeSheet, formats, startRow, startColumn, endPoints, d
 
   //Setting conditional formatting rules for scheduling
   let emptyFormat = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied(`=LEN(${contentColumns.map(x => `$${x}${start+1}`).join("&")})=0`)
+    .whenFormulaSatisfied(`=LEN(${contentColumns.map(x => `$${x}${start}`).join("&")})=0`)
     .setBackground('#434343')
 
   endPoints.slice(1).forEach((end, i) => {
