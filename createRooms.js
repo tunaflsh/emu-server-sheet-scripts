@@ -15,7 +15,10 @@ function createG1() {
   editSheet = SpreadsheetApp.getActive().insertSheet();
   editSheet.setName(defaultName)
 
-  updateSheet(editSheet, namedID)
+  updateSheet(editSheet, 1, 1, namedID);
+  // setBackground(editSheet, formats, startRow, startColumn);
+  formatSheet();
+  editSheet.setFrozenRows(1);
 }
 
 function createG2() {
@@ -35,7 +38,10 @@ function createG2() {
   editSheet = SpreadsheetApp.getActive().insertSheet();
   editSheet.setName(defaultName)
 
-  updateSheet(editSheet, namedID)
+  updateSheet(editSheet, 1, 1, namedID);
+  // setBackground(editSheet, formats, startRow, startColumn);
+  formatSheet();
+  editSheet.setFrozenRows(1);
 }
 
 function createFillerLogs() {
