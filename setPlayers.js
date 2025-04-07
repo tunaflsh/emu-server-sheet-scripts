@@ -9,7 +9,7 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
   var headers;
 
   if (borders) {
-    headers = ["", "P1", "P2", "P3", "P4", "P5", "", "Standby", "", "Manager", "", "Timestamp", "Order", "Check In", "Open Slots"];
+    headers = ["", "P1", "P2", "P3", "P4", "P5", "", "Standby", "", "Manager", "Standby", "", "Timestamp", "Order", "Check In", "Open Slots"];
     headers.forEach((x, i) => {
       if (x === "") {
         activeSheet.setColumnWidth(startColumn + i, 25)
@@ -18,7 +18,7 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
       }
     })
   } else {
-    headers = ["P1", "P2", "P3", "P4", "P5", "Standby", "Manager", "Timestamp", "Order", "Check In", "Open Slots"];
+    headers = ["P1", "P2", "P3", "P4", "P5", "Standby", "Manager", "Standby", "Timestamp", "Order", "Check In", "Open Slots"];
   }
 
   let headerRange = activeSheet.getRange(startRow, startColumn, 1, headers.length);
