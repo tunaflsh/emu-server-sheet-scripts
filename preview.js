@@ -1,13 +1,3 @@
-// function onEditSheet(e) {
-//   let activeSheet = e.source.getActiveSheet();
-
-//   if (activeSheet.getName() == "Settings") {
-//     console.log("Settings Preview Update")
-//     previewUpdate(e);
-//     return;
-//   }
-// }
-
 function previewUpdate(e) {
   var activeSheet;
   if (e == null) {
@@ -140,11 +130,7 @@ function reversePad(num, size) {
 function formatTimeString(datetime, ampmFormat) {
   nextHour = datetime.plus({hour: 1})
   if (ampmFormat) {
-    if (datetime.minute == 0) {
-      return `${pad(datetime.toFormat('h'), 2)} - ${reversePad(nextHour.toFormat('h'), 2)} ${datetime.toFormat('a')}`
-    } else {
-      return `${pad(datetime.toFormat('h:mm'), 5)} - ${reversePad(nextHour.toFormat('h:mm'), 5)} ${datetime.toFormat('a')}`
-    }
+    return `${datetime.toFormat('h')} ${datetime.toFormat('a')}`
   }
-  return `${datetime.toFormat('HHmm')} - ${nextHour.toFormat('HHmm')}`
+  return `${datetime.toFormat('HH:mm')}`
 }
