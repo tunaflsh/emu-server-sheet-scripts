@@ -3,6 +3,9 @@ function setTimestamps(activeSheet, formats, startRow, startColumn, timestamps, 
   let headerFormat = formats.header;
   let color1Format = formats.color1;
   let color2Format = formats.color2;
+  let color3Format = formats.color3;
+  let color4Format = formats.color4;
+  let color5Format = formats.color5;
   let endPoints = [];
   let hourRanges = [];
 
@@ -12,7 +15,8 @@ function setTimestamps(activeSheet, formats, startRow, startColumn, timestamps, 
                           `${startRow+timestamps[0].length+1}` +
                           `&$${columnToLetter(startColumn+timestamps[0][0].length+1)}` +
                           `${startRow+timestamps[0].length+1})>0`)
-    .setBackground('#6d9eeb');
+    .setBackground(color5Format.background)
+    .setFontColor(color5Format.fontColor);
 
   timestamps.forEach((x, i) => {
     range = activeSheet.getRange(startRow, startColumn, x.length, timestampLength)
@@ -39,25 +43,31 @@ function setTimestamps(activeSheet, formats, startRow, startColumn, timestamps, 
         let range = activeSheet.getRange(startRow + 1, startColumn+j, x.length-1, 1);
 
         range.setBackgrounds(timestampsDay[i].map(x => {
-          if (x[j] == x[0]) {
-            return [color1Format.background];
-          } else {
-            return [color2Format.background];
+          switch ((x[j] - x[0] + 7) % 7) {
+            case 0:
+              return [color2Format.background];
+            case 1:
+              return [color3Format.background];
+            default:
+              return [color1Format.background];
           }
         }));
 
         range.setFontColors(timestampsDay[i].map(x => {
-          if (x[j] == x[0]) {
-            return [color1Format.fontColor];
-          } else {
-            return [color2Format.fontColor];
+          switch (x[j] - x[0]) {
+            case 0:
+              return [color2Format.fontColor];
+            case 1:
+              return [color3Format.fontColor];
+            default:
+              return [color1Format.fontColor];
           }
         }));
       }
 
       let hourRange = activeSheet.getRange(startRow+1, startColumn+timestampLength-1, x.length-1, 1);
-      hourRange.setBackground(color1Format.background)
-      hourRange.setFontColor(color1Format.fontColor)
+      hourRange.setBackground(color4Format.background)
+      hourRange.setFontColor(color4Format.fontColor)
       hourRanges.push(hourRange);
     }
 

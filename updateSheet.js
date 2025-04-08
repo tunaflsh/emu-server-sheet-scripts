@@ -3,7 +3,7 @@ function getSettings(preview) {
   let luxon = getLuxon();
 
   // doing in set order since otherwise it's a mess of cases
-  let data = activeSheet.getRange("B1:B15");
+  let data = activeSheet.getRange("B1:B22");
   let values = data.getValues();
   let backgrounds = data.getBackgrounds();
   let fontColors = data.getFontColors();
@@ -11,14 +11,20 @@ function getSettings(preview) {
   let i = 0;
   let color1 = {"background": backgrounds[i][0], "fontColor": fontColors[i++][0]};
   let color2 = {"background": backgrounds[i][0], "fontColor": fontColors[i++][0]};
+  let color3 = {"background": backgrounds[i][0], "fontColor": fontColors[i++][0]};
+  let color4 = {"background": backgrounds[i][0], "fontColor": fontColors[i++][0]};
+  let color5 = {"background": backgrounds[i][0], "fontColor": fontColors[i++][0]};
   let alternatingColor1 = {"background": backgrounds[i][0], "fontColor": fontColors[i++][0]};
   let alternatingColor2 = {"background": backgrounds[i][0], "fontColor": fontColors[i++][0]};
   let header = {"background": backgrounds[i][0], "fontColor": fontColors[i++][0]};
   let background = {"background": backgrounds[i][0], "fontColor": fontColors[i++][0]};
 
   let formats = {
-    "color1": color1, 
-    "color2": color2, 
+    "color1": color1,
+    "color2": color2,
+    "color3": color3,
+    "color4": color4,
+    "color5": color5,
     "alternatingColor1": alternatingColor1,
     "alternatingColor2": alternatingColor2,
     "header": header,
