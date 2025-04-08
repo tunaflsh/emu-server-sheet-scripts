@@ -26,7 +26,14 @@ function formatSheet() {
       return rule.getBooleanCondition().getCriteriaType().toString() != "TEXT_EQUAL_TO"
     });
 
-    let highlightRange = scheduleSheet.getRange('A3:L300');
+    let header = scheduleSheet.getRange('1:1').getValues();
+    let p1 = columnToLetter(header.indexOf("P1"));
+    let p5 = columnToLetter(header.indexOf("P5"));
+    let mana = columnToLetter(header.indexOf("Manager"));
+    let highlightRanges = scheduleSheet.getRangeList([
+      `${p1}3:${p5}1000`,
+      `${mana}3:${mana}1000`
+    ]).getRanges();
 
     let newRules = names.map((name, i) => {
       if (name != "") {
@@ -44,7 +51,7 @@ function formatSheet() {
         }
 
         formatRule
-        .setRanges([highlightRange])
+        .setRanges(highlightRanges)
         .build()
         
         return formatRule
