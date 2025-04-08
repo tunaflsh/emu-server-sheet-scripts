@@ -6,11 +6,11 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
   let color1Alternating = SpreadsheetApp.newColor().setRgbColor(color1Format.background).build();
   let color2Alternating = SpreadsheetApp.newColor().setRgbColor(color2Format.background).build();
 
-  var headers;
+  var header;
 
   if (borders) {
-    headers = ["", "P1", "P2", "P3", "P4", "P5", "", "Standby", "", "Manager", "Standby", "", "Timestamp", "Order", "Check In", "Open Slots"];
-    headers.forEach((x, i) => {
+    header = ["", "P1", "P2", "P3", "P4", "P5", "", "Standby", "", "Manager", "Standby", "", "Timestamp", "Order", "Check In", "Open Slots"];
+    header.forEach((x, i) => {
       if (x === "") {
         activeSheet.setColumnWidth(startColumn + i, 25)
       } else {
@@ -18,18 +18,18 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
       }
     })
   } else {
-    headers = ["P1", "P2", "P3", "P4", "P5", "Standby", "Manager", "Standby", "Timestamp", "Order", "Check In", "Open Slots"];
+    header = ["P1", "P2", "P3", "P4", "P5", "Standby", "Manager", "Standby", "Timestamp", "Order", "Check In", "Open Slots"];
   }
 
-  let headerRange = activeSheet.getRange(startRow, startColumn, 1, headers.length);
-  headerRange.setValues([headers]);
-  headerRange.setFontColors([Array(headers.length).fill(headerFormat.fontColor)]);
-  headerRange.setBackgrounds([Array(headers.length).fill(headerFormat.background)]);
-  headerRange.setFontWeights([Array(headers.length).fill('bold')]);
-  headerRange.setFontSizes([Array(headers.length).fill(12)]);
+  let headerRange = activeSheet.getRange(startRow, startColumn, 1, header.length);
+  headerRange.setValues([header]);
+  headerRange.setFontColors([Array(header.length).fill(headerFormat.fontColor)]);
+  headerRange.setBackgrounds([Array(header.length).fill(headerFormat.background)]);
+  headerRange.setFontWeights([Array(header.length).fill('bold')]);
+  headerRange.setFontSizes([Array(header.length).fill(12)]);
   headerRange.setHorizontalAlignment('center')
 
-  let timestampRange = activeSheet.getRange(startRow, startColumn + headers.length, 1, 1);
+  let timestampRange = activeSheet.getRange(startRow, startColumn + header.length, 1, 1);
   timestampRange.setValue("=(NOW()-DATE(1970,1,1)) * 86400")
   let timestampLoc = timestampRange.getA1Notation();
   let intIdx = timestampLoc.indexOf(timestampLoc.match(/\d/));
@@ -38,9 +38,9 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
   let start = endPoints[0];
   let lastRowNum = endPoints[0];
   let timestampSliceStart = 0;
-  let leftCheckInColumn = activeSheet.getRange(1, startColumn + headers.indexOf("P1"), 1, headers.indexOf("P5")).getA1Notation()[0];
-  let rightCheckInColumn = activeSheet.getRange(1, startColumn + headers.indexOf("P1"), 1, headers.indexOf("P5")).getA1Notation()[3];
-  let timestampColumn = activeSheet.getRange(1, startColumn + headers.indexOf("Timestamp"), 1, 1).getA1Notation()[0];
+  let leftCheckInColumn = activeSheet.getRange(1, startColumn + header.indexOf("P1"), 1, header.indexOf("P5")).getA1Notation()[0];
+  let rightCheckInColumn = activeSheet.getRange(1, startColumn + header.indexOf("P1"), 1, header.indexOf("P5")).getA1Notation()[3];
+  let timestampColumn = activeSheet.getRange(1, startColumn + header.indexOf("Timestamp"), 1, 1).getA1Notation()[0];
 
   let playerColumns = [];
 
@@ -48,7 +48,7 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
   let totalRanges = [];
   let borderRanges = [];
 
-  for (let i = startColumn + headers.indexOf('P1'); i < startColumn + headers.indexOf("P5")+1; i++) {
+  for (let i = startColumn + header.indexOf('P1'); i < startColumn + header.indexOf("P5")+1; i++) {
     playerColumns.push(columnToLetter(i));
   }
 
@@ -82,20 +82,20 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
   endPoints.slice(1).forEach((end, i) => {
 
     // Setting Header Format
-    let header = activeSheet.getRange(start, startColumn, 1, headers.length);
-    header.mergeAcross();
-    header.setValue(`     ${days[i]} - Day ${i+1}`);
-    header.setHorizontalAlignment("left");
-    header.setFontColor(headerFormat.fontColor);
-    header.setBackground(headerFormat.background);
-    header.setFontSize(28)
+    let h = activeSheet.getRange(start, startColumn, 1, header.length);
+    h.mergeAcross();
+    h.setValue(`     ${days[i]} - Day ${i+1}`);
+    h.setHorizontalAlignment("left");
+    h.setFontColor(headerFormat.fontColor);
+    h.setBackground(headerFormat.background);
+    h.setFontSize(28)
 
     if (end - start - 1 <= 0 ) {
       return
     }
 
     // Setting alternating colors and condition formatting
-    let alternatingRange = activeSheet.getRange(start+1, startColumn, end-start-1, headers.length)
+    let alternatingRange = activeSheet.getRange(start+1, startColumn, end-start-1, header.length)
     alternatingRange.getBandings().forEach(banding => banding.remove());
     alternatingRange.applyRowBanding(SpreadsheetApp.BandingTheme.INDIGO, false, false);
     alternatingRange.setFontColor(color1Format.fontColor);
@@ -106,16 +106,16 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
     });
 
     // Adding to total range
-    totalRanges.push(activeSheet.getRange(start+1, startColumn, end-start-1, headers.length));
+    totalRanges.push(activeSheet.getRange(start+1, startColumn, end-start-1, header.length));
 
     // Setting drop down boxes
-    let playerRange = activeSheet.getRange(start+1, startColumn + headers.indexOf('P1'), end-start-1, 5);
+    let playerRange = activeSheet.getRange(start+1, startColumn + header.indexOf('P1'), end-start-1, 5);
     playerRange.clearDataValidations();
     playerRange.setDataValidation(playerRule);
 
     playerRanges.push(playerRange)
 
-    headers.forEach((x, i) => {
+    header.forEach((x, i) => {
       if (x === "") {
         let border = activeSheet.getRange(start+1, startColumn + i, end-start-1, 1)
         borderRanges.push(border);
@@ -123,13 +123,13 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
       }
     })
 
-    let managerRange = activeSheet.getRange(start + 1, startColumn + headers.indexOf('Manager'), end-start-1, 1);
+    let managerRange = activeSheet.getRange(start + 1, startColumn + header.indexOf('Manager'), end-start-1, 1);
     managerRange.clearDataValidations();
     managerRange.setDataValidation(playerRule);
 
     // Settings values for timestamps
     let minRange = Math.min(end-start-1, timestamps.length - timestampSliceStart)
-    let timestampRange = activeSheet.getRange(start+1, startColumn + headers.indexOf("Timestamp"), minRange, 1);
+    let timestampRange = activeSheet.getRange(start+1, startColumn + header.indexOf("Timestamp"), minRange, 1);
 
     let timestampSlice = timestamps.slice(timestampSliceStart, timestampSliceStart + minRange);
 
@@ -138,9 +138,9 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
     timestampRange.setValues(timestampSlice.map(x => [x]));
 
     // Setting equations for check in and timestamps
-    let checkInRange = activeSheet.getRange(start+1, startColumn + headers.indexOf("Check In"), 1, 1);
-    let orderRange = activeSheet.getRange(start+1, startColumn + headers.indexOf("Order"), 1, 1);
-    let openSlotsRange = activeSheet.getRange(start+1, startColumn + headers.indexOf("Open Slots"), 1, 1);
+    let checkInRange = activeSheet.getRange(start+1, startColumn + header.indexOf("Check In"), 1, 1);
+    let orderRange = activeSheet.getRange(start+1, startColumn + header.indexOf("Order"), 1, 1);
+    let openSlotsRange = activeSheet.getRange(start+1, startColumn + header.indexOf("Open Slots"), 1, 1);
 
     let lastrow = `${leftCheckInColumn}${lastRowNum}:${rightCheckInColumn}${lastRowNum}`;
     let rows = `${leftCheckInColumn}${start+1}:${rightCheckInColumn}${end-1}`;
@@ -194,7 +194,7 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
   rules.push(endedTimes, currentTime, noPlayerFormat, missingPlayerFormat);
   activeSheet.setConditionalFormatRules(rules);
 
-  return headers.length;
+  return header.length;
 }
 
 function test(input) {
