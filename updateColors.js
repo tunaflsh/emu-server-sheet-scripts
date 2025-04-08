@@ -4,7 +4,8 @@ function formatSheet() {
 
   let scheduleSheets = sheets.map(x => x.getName()).filter((x) => {
     return x.toLowerCase().startsWith('schedule') ||
-      x.toLowerCase() == 'settings';
+      x.toLowerCase() == 'settings' ||
+      x.toLowerCase() == 'logs';
   })
 
   let ui = SpreadsheetApp.getUi();
@@ -30,13 +31,20 @@ function formatSheet() {
     });
 
     let header = scheduleSheet.getRange('1:1').getValues();
-    let p1 = columnToLetter(header.indexOf("P1"));
-    let p5 = columnToLetter(header.indexOf("P5"));
-    let mana = columnToLetter(header.indexOf("Manager"));
-    let highlightRanges = scheduleSheet.getRangeList([
-      `${p1}3:${p5}1000`,
-      `${mana}3:${mana}1000`
-    ]).getRanges();
+    var highlightRanges;
+    if (sheetName.toLowerCase() == 'logs') {
+      highlightRanges = scheduleSheet.getRangeList([
+        "B2:B1000", "D2:D1000", "F2:F1000"
+      ]).getRanges();
+    } else {
+      let p1 = columnToLetter(header.indexOf("P1"));
+      let p5 = columnToLetter(header.indexOf("P5"));
+      let mana = columnToLetter(header.indexOf("Manager"));
+      highlightRanges = scheduleSheet.getRangeList([
+        `${p1}3:${p5}1000`,
+        `${mana}3:${mana}1000`
+      ]).getRanges();
+    }
 
     let newRules = names.map((name, i) => {
       if (name != "") {
