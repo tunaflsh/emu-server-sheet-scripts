@@ -6,7 +6,8 @@ function previewUpdate(e) {
     activeSheet = e.source.getActiveSheet();
   }
 
-  updateSheet(activeSheet, 3, 4, undefined, true);
+  updateSheet(activeSheet, 1, 4, undefined, true);
+  formatSheet();
 }
 
 function formatTimeString(datetime, ampmFormat) {

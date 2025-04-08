@@ -2,7 +2,10 @@ function formatSheet() {
   let teamSheet = SpreadsheetApp.getActive().getSheetByName('Teams');
   let sheets = SpreadsheetApp.getActiveSpreadsheet().getSheets();
 
-  let scheduleSheets = sheets.map(x => x.getName()).filter(x => x.toLowerCase().startsWith('schedule'))
+  let scheduleSheets = sheets.map(x => x.getName()).filter((x) => {
+    return x.toLowerCase().startsWith('schedule') ||
+      x.toLowerCase() == 'settings';
+  })
 
   let ui = SpreadsheetApp.getUi();
 
