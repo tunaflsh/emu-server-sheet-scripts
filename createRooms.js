@@ -43,22 +43,3 @@ function createG2() {
   formatSheet();
   editSheet.setFrozenRows(1);
 }
-
-function createFillerLogs() {
-  
-  let ui = SpreadsheetApp.getUi();
-
-  let defaultName = 'Filler Logs'
-
-  let editSheet = SpreadsheetApp.getActive().getSheetByName(defaultName)
-
-  if (editSheet != null) {
-    ui.alert("Please delete Filler Logs before trying to create new logs.");
-    return;
-  }
-
-  editSheet = SpreadsheetApp.getActive().insertSheet();
-  editSheet.setName(defaultName)
-
-  updateFillerLogs(editSheet)
-}
