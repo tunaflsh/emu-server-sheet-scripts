@@ -58,10 +58,6 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
     .build();
 
   //Setting conditional formatting rules for scheduling
-  // =AND($N$2 > $M2 + 1800, LEN($E2&$F2&$G2&$H2&$I2)>0)
-  // =AND(LEN($E4&$F4&$G4&$H4&$I4)>0, ISBLANK(E4))
-  // =AND(ISBLANK(E4))
-  // =AND($N$2 > -1800 + $M2, $N$2 < 1800 + $M2)
   let playerCols = playerColumns.map(x => `$${x}${start+1}`).join("&")
   let endedTimes = SpreadsheetApp.newConditionalFormatRule()
     .whenFormulaSatisfied(`=AND(${timestampLoc} > $${timestampColumn}${start+1} + 1800, LEN(${playerCols})>0)`)
@@ -82,9 +78,6 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
   let borderFormat = SpreadsheetApp.newConditionalFormatRule()
     .whenFormulaSatisfied(`=ISBLANK(${playerColumns[0]}${start})`)
     .setBackground(headerFormat.background);
-
-  // let endedTimes = SpreadsheetApp.newConditionalFormatRule()
-  //   .whenFormulaSatisfied("=True");
 
   endPoints.slice(1).forEach((end, i) => {
 
