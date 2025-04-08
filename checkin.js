@@ -56,23 +56,5 @@ function CheckInHour(lastHourIds, currentHourIds, Timestamp, channelId) {
 
   message += ` your turn for filling <t:${Timestamp}:R>. React to this message to check-in, then head to the room <#${channelId}> for further instructions.`
 
-  if (leavingIds.length == 0) {
-    return message;
-  } else if (leavingIds.length == 2) {
-    message += ` otsu to <@${leavingIds[0]}> and <@${leavingIds[1]}>`;
-  } else {
-
-    message += ' otsu to '
-    for(let i = 0; i < leavingIds.length; i++) {
-      if (i > 0) {
-        message += ", "
-        if (i + 1 == leavingIds.length) {
-          message += 'and '
-        }
-      }
-      message += `<@${leavingIds[i]}>`
-    }
-  }
-
-  return message
+  return message;
 }
