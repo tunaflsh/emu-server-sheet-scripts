@@ -2,15 +2,16 @@ function formatSheet() {
   let teamSheet = SpreadsheetApp.getActive().getSheetByName('Teams');
   let sheets = SpreadsheetApp.getActiveSpreadsheet().getSheets();
 
-  let scheduleSheets = sheets.map(x => x.getName()).filter((x) => {
-    return x.toLowerCase().startsWith('schedule') ||
-      x.toLowerCase() == 'settings' ||
-      x.toLowerCase() == 'logs';
+  sheets = sheets.map(x => x.getName()).filter((x) => {
+    return x.startsWith('Schedule') ||
+      x == 'Settings' ||
+      x == 'Logs' ||
+      x == 'Hours';
   })
 
   let ui = SpreadsheetApp.getUi();
 
-  if (scheduleSheets.length == 0) {
+  if (sheets.length == 0) {
     ui.alert("Please create a spreadsheet before pressing this button");
     return;
   }
@@ -22,28 +23,33 @@ function formatSheet() {
   let bgColors = range.getBackgrounds().map(x => x[0]);
   let fontWeights = range.getFontWeights().map(x => x[0]);
 
-  scheduleSheets.forEach(sheetName => {
+  sheets.forEach(sheetName => {
 
-    let scheduleSheet = SpreadsheetApp.getActive().getSheetByName(sheetName)
+    let sheet = SpreadsheetApp.getActive().getSheetByName(sheetName)
 
-    let rules = scheduleSheet.getConditionalFormatRules().filter(rule => {
+    let rules = sheet.getConditionalFormatRules().filter(rule => {
       return rule.getBooleanCondition().getCriteriaType().toString() != "TEXT_EQUAL_TO"
     });
 
-    let header = scheduleSheet.getRange('1:1').getValues();
+    let header = sheet.getRange('1:1').getValues();
     var highlightRanges;
-    if (sheetName.toLowerCase() == 'logs') {
-      highlightRanges = scheduleSheet.getRangeList([
-        "B2:B1000", "D2:D1000", "F2:F1000"
-      ]).getRanges();
-    } else {
-      let p1 = columnToLetter(header.indexOf("P1"));
-      let p5 = columnToLetter(header.indexOf("P5"));
-      let mana = columnToLetter(header.indexOf("Manager"));
-      highlightRanges = scheduleSheet.getRangeList([
-        `${p1}3:${p5}1000`,
-        `${mana}3:${mana}1000`
-      ]).getRanges();
+    switch (sheetName) {
+      case 'Logs':
+        highlightRanges = sheet.getRangeList([
+          "B2:B1000", "D2:D1000", "F2:F1000"
+        ]).getRanges();
+        break;
+      case 'Hours':
+        highlightRanges = [sheet.getRange("A2:A1000")];
+        break;
+      default:
+        let p1 = columnToLetter(header.indexOf("P1"));
+        let p5 = columnToLetter(header.indexOf("P5"));
+        let mana = columnToLetter(header.indexOf("Manager"));
+        highlightRanges = sheet.getRangeList([
+          `${p1}3:${p5}1000`,
+          `${mana}3:${mana}1000`
+        ]).getRanges();
     }
 
     let newRules = names.map((name, i) => {
@@ -71,6 +77,6 @@ function formatSheet() {
 
     newRules = newRules.filter(x => x);
 
-    scheduleSheet.setConditionalFormatRules(rules.concat(newRules));
+    sheet.setConditionalFormatRules(rules.concat(newRules));
   })
 }
