@@ -43,9 +43,9 @@ function formatSheet() {
         highlightRanges = [sheet.getRange("A2:A1000")];
         break;
       default:
-        let p1 = columnToLetter(header.indexOf("P1"));
-        let p5 = columnToLetter(header.indexOf("P5"));
-        let mana = columnToLetter(header.indexOf("Manager"));
+        let p1 = columnToLetter(header[0].indexOf("P1") + 1);
+        let p5 = columnToLetter(header[0].indexOf("P5") + 1);
+        let mana = columnToLetter(header[0].indexOf("Manager") + 1);
         highlightRanges = sheet.getRangeList([
           `${p1}3:${p5}1000`,
           `${mana}3:${mana}1000`
