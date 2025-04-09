@@ -40,6 +40,7 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
   let timestampSliceStart = 0;
   let leftCheckInColumn = activeSheet.getRange(1, startColumn + header.indexOf("P1"), 1, header.indexOf("P5")).getA1Notation()[0];
   let rightCheckInColumn = activeSheet.getRange(1, startColumn + header.indexOf("P1"), 1, header.indexOf("P5")).getA1Notation()[3];
+  let hoursColumn = activeSheet.getRange(1, startColumn - 1, 1, 1).getA1Notation()[0];
   let timestampColumn = activeSheet.getRange(1, startColumn + header.indexOf("Timestamp"), 1, 1).getA1Notation()[0];
 
   let playerColumns = [];
@@ -156,7 +157,7 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
       order = `=OrderMarathon(${rows}, ARRAYFORMULA(GETTEAMS(${rows})), ${timestampColumn}${start+1}:${timestampColumn}${end-1}, ForceRefresh!A1)`;
     }
 
-    let openSlots = `=openSlots(${rows}, ${timestampColumn}${start+1}:${timestampColumn}${end-1}, ForceRefresh!A1)`
+    let openSlots = `=openSlots(${hoursColumn}${start+1}:${hoursColumn}${end-1}, ${rows}, ${timestampColumn}${start+1}:${timestampColumn}${end-1}, ForceRefresh!A1)`
 
     checkInRange.setValue(checkIn)
     orderRange.setValue(order)
