@@ -61,11 +61,11 @@ function setPlayers(activeSheet, formats, startRow, startColumn, endPoints, time
   //Setting conditional formatting rules for scheduling
   let playerCols = playerColumns.map(x => `$${x}${start+1}`).join("&")
   let endedTimes = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied(`=AND(${timestampLoc} > $${timestampColumn}${start+1} + 1800, LEN(${playerCols})>0)`)
+    .whenFormulaSatisfied(`=AND(${timestampLoc} > $${timestampColumn}${start+1} + 3600, LEN(${playerCols})>0)`)
     .setBackground('#b7b7b7')
 
   let currentTime = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied(`=AND(${timestampLoc} > $${timestampColumn}${start+1} - 1800, ${timestampLoc} < 1800 + $${timestampColumn}${start+1})`)
+    .whenFormulaSatisfied(`=AND(${timestampLoc} > $${timestampColumn}${start+1}, ${timestampLoc} < 3600 + $${timestampColumn}${start+1})`)
     .setBackground('#b7e1cd');
 
   let noPlayerFormat = SpreadsheetApp.newConditionalFormatRule()
