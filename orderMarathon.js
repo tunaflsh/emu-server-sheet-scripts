@@ -36,7 +36,7 @@ function OrderMarathonHour(Names, OldNames, Timestamp) {
 
   let returnStr = `Room swap <t:${Timestamp}:R>\rIn: ${Names.join(", ")}`
 
-  if (OldNames !== null) {
+  if (OldNames !== null && OldNames.filter((x) => x != '').length) {
     returnStr = returnStr + `\rOut: ${OldNames.filter((x) => !Names.includes(x)).join(", ")}`;
   }
 
