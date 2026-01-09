@@ -54,7 +54,7 @@ function CheckInHour(lastHourIds, currentHourIds, Timestamp, channelId) {
     }
   }
 
-  message += ` your turn for filling <t:${Timestamp}:R>. React to this message to check-in, then head to the room <#${channelId}> for further instructions.`
+  message += ` your turn for filling <t:${Timestamp}:R>. React to this message to check-in, preselect **Ebi**, then head to the room <#${channelId}> for further instructions.`
 
   return message;
 }
